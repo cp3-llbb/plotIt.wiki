@@ -2,14 +2,14 @@
 - [Link to line styles](https://root.cern.ch/root/html/MACRO_TAttLine_5.gif)
 - [Link to line widths](https://root.cern.ch/root/html/MACRO_TAttLine_3.gif)
 - [Link to fill styles](https://root.cern.ch/root/html/MACRO_TAttFill_5.gif)
-- Colors are either [basic ROOT colors](https://root.cern.ch/root/html/MACRO_TColor_1.gif) or [hexadecimal (alpha)RGB](http://www.lug.or.kr/files/cheat_sheet/rgb-hex-cheat-sheet-v1.png)
+- Colors are either [basic ROOT colors](https://root.cern.ch/root/html/MACRO_TColor_1.gif) (ie 42) or [hexadecimal (alpha)RGB](http://www.lug.or.kr/files/cheat_sheet/rgb-hex-cheat-sheet-v1.png) (ie #FFFFCC)
 
 ## plotIt general ('configuration')
 Field | Type | Action | Default
 -------| -----|--------|----------
 width | number | Width (in pixels) of the plots |  |
 height| number | Height (in pixels) of the plots |  |
-experiment | string | Name of the experiment, appearing in bold above the plot | CMS |
+experiment | string | Name of the experiment, appearing in bold above the plot | `CMS` |
 luminosity-label | string | Amount of integrated luminosity appearing above the plot |  |
 extra-label | string | Additional text above the plot |  |
 root | string | Path to the folder where the files are located |  |
@@ -18,32 +18,76 @@ scale | number |  |  |
 luminosity-error | number | Uncertainty (in percent) on the integrated luminosity. Used for the yields table (uncertainty on MC), |  |
 error-fill-color | color | | |
 error-fill-style | fill style | | |
-fit-line-color | color | | root46 |
-fit-line-style | line style | | 1 |
-fit-line-width | line width | | 1 |
-fit-error-fill-color | color |  | root42 |
-fit-error-fill-style | fill style |  | 1001 |
-fit-n-points | number |  | 1000 |
-ratio-fit-line-color | color |  | root46 |
-ratio-fit-line-style | line style |  | 1 |
-ratio-fit-line-width | line width |  | 1 |
-ratio-fit-error-fill-color | color |  | root42 |
-ratio-fit-error-fill-style | fill style |  | 1001 |
-ratio-fit-n-points | number |  | 1000 |
+fit-line-color | color | | `46` |
+fit-line-style | line style | | `1` |
+fit-line-width | line width | | `1` |
+fit-error-fill-color | color |  | `42` |
+fit-error-fill-style | fill style |  | `1001` |
+fit-n-points | number |  | `1000` |
+ratio-fit-line-color | color |  | `46` |
+ratio-fit-line-style | line style |  | `1` |
+ratio-fit-line-width | line width |  | `1` |
+ratio-fit-error-fill-color | color |  | `42` |
+ratio-fit-error-fill-style | fill style |  | `1001` |
+ratio-fit-n-points | number |  | `1000` |
 blinded-range-fill-color | color |  |  |
 blinded-range-fill-style | fill style |  |  |
 y-axis-format | string |  |  |
-mode | string | tree () or hist (retrieve TH1s from files) | hist |
+mode | string | `tree` () or `hist` (retrieve TH1s from files) | `hist` |
 tree-name | string |  |  |
+labels | Label | Extra labels' configurations (see below). | |
 show-overflow | bool | Show under- and overflow |  |
-errors-type | string | normal (ie. sqrt(N)), poisson or poisson2 | poisson |
-yields-table-stretch | number | Stretch of LaTeX table produced | 1.15 |
-yields-table-align | string | Alignment of the LaTeX table. For now only h (processes horizontal, categories vertical) is supported. | h |
-yields-table-text-align | string | l/r/c: alignment of text in the LaTeX table's entries. | c |
-yields-table-numerical-precision-yields | number | Number of decimals used for the MC yields in the LaTeX table. | 1 |
-yields-table-numerical-precision-ratio  | number | Number of decimals used for the data/MC ratio in the LaTeX table. | 2 |
+errors-type | string | `normal` (ie. sqrt(N)), `poisson` (68% Poisson interval) or `poisson2` | `poisson` |
+yields-table-stretch | number | Stretch of LaTeX table produced | `1.15` |
+yields-table-align | string | Alignment of the LaTeX table. For now only `h` (processes horizontal, categories vertical) is supported. | `h` |
+yields-table-text-align | string | `l`/`r`/`c`: alignment of text in the LaTeX table's entries. | `c` |
+yields-table-numerical-precision-yields | number | Number of decimals used for the MC yields in the LaTeX table. | `1` |
+yields-table-numerical-precision-ratio  | number | Number of decimals used for the data/MC ratio in the LaTeX table. | `2` |
 
 ## Plots configuration ('plots')
+Field | Type | Action | Default
+-------| -----|--------|----------
+exclude | string |  |  |
+x-axis | string | x-axis label | 
+y-axis | string | y-axis label | `Events`
+y-axis-format | string | Overrides plotIt option.
+normalized | bool | Normalize contributions to 1. | `false`
+no-data | bool | Do not plot data. | `false`
+override | bool | If any plot has this field set to true, only plots which do will be produced. | `false`
+log-y | bool | Log-scale on y-axis. Special value: `Both`. | `false`
+log-x | bool | Log-scale on x-axis. Special value: `Both`. | `false`
+save-extension | list of strings | Write plot to file in each of this formats (supported by `TCanvas::Print()`) | `pdf`
+show-ratio | bool | Show ratio plot under main plot. | false
+fit | bool | Do a fit | false
+fit-function | string | TFunction used for the fit. |
+fit-legend | string | | |
+fit-legend-position | Point | | |
+fit-range | Point | | |
+fit-ratio | bool | | 
+ratio-fit-function | string | |
+ratio-fit-legend | string | | |
+ratio-fit-legend-position | Point | | |
+ratio-fit-range | Point | | |
+show-errors | bool | Show errors on data points. | `true`
+x-axis-range | List of numbers | Range `[a,b]` of x-axis. | TH1's range |
+y-axis-range | List of numbers | Range `[a,b]` of y-axis. | Computed from each TH1's range |
+blinded-range | Point | Blind a range of data in the plot | |
+y-axis-show-zero | bool | | |
+inherits-from | string | | | `TH1` |
+rebin | number | Rebin `x` number of times | `1` |
+labels | Label | Extra labels' configurations (see below). | |
+extra-label | string | | |
+legend-position | Position | | Overrides plotIt option. |
+legend-columns | number | | Overrides plotIt option. |
+show-overflow | bool | | Overrides plotIt option. |
+errors-type | string | | Overrides plotIt option. |
+binning-x | number | | |
+binning-y | number | | |
+draw-string | string | | |
+selection-string | string | | |
+for-yields | bool | Plot defines an entry as a category in the LaTeX yields table. | `false` |
+yields-title | string | Name of the category in the table. | plot's name |
+yields-table-order | Order of appearance of the category in the yields table (small=up). | |
 
 ## Files configuration ('files')
 
