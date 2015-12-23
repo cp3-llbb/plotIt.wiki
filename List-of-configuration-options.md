@@ -17,10 +17,35 @@ error-fill-style | number | | |
 fit-line-color | color | | |
 fit-line-style | number | | |
 fit-line-width | number | | |
- 
+fit-error-fill-color |  |  |  |
+fit-error-fill-style |  |  |  |
+fit-n-points |  |  |  |
+ratio-fit-line-color |  |  |  |
+ratio-fit-line-style |  |  |  |
+ratio-fit-line-width |  |  |  |
+ratio-fit-error-fill-color |  |  |  |
+ratio-fit-error-fill-style |  |  |  |
+ratio-fit-n-points |  |  |  |
+blinded-range-fill-color |  |  |  |
+blinded-range-fill-style |  |  |  |
+y-axis-format |  |  |  |
+mode |  |  |  |
+tree-name |  |  |  |
+show-overflow |  |  |  |
+errors-type |  |  |  |
+yields-table-stretch |  |  |  |
+yields-table-align |  |  |  |
+yields-table-text-align |  |  |  |
+yields-table-numerical-precision-yields |  |  |  |
+yields-table-numerical-precision-ratio  |  |  |  |
 
 ## Plots configuration ('plots')
 
 ## Files configuration ('files')
 
-## Systematics configuration ('systematics')
+## Additional fields
+### Groups ('groups')
+### Legend ('legend')
+### Systematics configuration ('systematics')
+### Additional labels ('labels')
+### Database ('database')
