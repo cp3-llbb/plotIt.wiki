@@ -6,6 +6,7 @@
 - Points are lists of two numbers: `[x,y]`
 - Positions are lists of four numbers: `[x1, y1, x2, y2]`
 - Some strings are formatted using [boost::format](http://www.boost.org/doc/libs/1_60_0/libs/format/doc/format.html). Arguments passed to the formatting are described below.
+- Strings used for labels, axis titles, legends, ... can use [TLatex](https://root.cern.ch/doc/master/classTLatex.html)
 
 ## plotIt general ('configuration')
 Field | Type | Action | Default
@@ -89,7 +90,7 @@ binning-y | number | | |
 draw-string | string | | |
 selection-string | string | | |
 for-yields | bool | Plot defines an entry as a category in the LaTeX yields table. | `false` |
-yields-title | string | Name of the category in the table. | plot's name |
+yields-title | string | Name of the category in the table. Must be valid LaTeX text string! | plot's name |
 yields-table-order | number | Order of appearance of the category in the yields table (small=up). | `0` |
 
 ## Files configuration ('files')
