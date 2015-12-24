@@ -60,7 +60,7 @@ no-data | bool | Do not plot data. | `false`
 override | bool | If any plot has this field set to true, only plots which do will be produced. | `false`
 log-y | bool | Log-scale on y-axis. Special value: `Both`. | `false`
 log-x | bool | Log-scale on x-axis. Special value: `Both`. | `false`
-save-extension | list of strings | Write plot to file in each of this formats (supported by `TCanvas::Print()`) | `pdf`
+save-extension | list of strings | Write plot to file in each of this formats (supported by `TCanvas::Print()`) | `[pdf]`
 show-ratio | bool | Show ratio plot under main plot. | false
 fit | bool | Do a fit | false
 fit-function | string | Function used for the fit. | `gaus`
