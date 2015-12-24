@@ -5,6 +5,7 @@
 - Colors are either [basic ROOT colors](https://root.cern.ch/root/html/MACRO_TColor_1.gif) (ie 42) or [hexadecimal (alpha)RGB](http://www.lug.or.kr/files/cheat_sheet/rgb-hex-cheat-sheet-v1.png) (ie #FFFFCC)
 - Points are lists of two numbers: `[x,y]`
 - Positions are lists of four numbers: `[x1, y1, x2, y2]`
+- Some strings are formatted using [boost::format](http://www.boost.org/doc/libs/1_60_0/libs/format/doc/format.html). Arguments passed to the formatting are described below.
 
 ## plotIt general ('configuration')
 Field | Type | Action | Default
@@ -12,12 +13,12 @@ Field | Type | Action | Default
 width | number | Width (in pixels) of the plots | `800` |
 height| number | Height (in pixels) of the plots | `800` |
 experiment | string | Name of the experiment, appearing in bold above the plot | `CMS` |
-luminosity-label | string | Amount of integrated luminosity appearing above the plot |  |
 extra-label | string | Additional text above the plot |  |
 root | string | Path to the folder where the files are located | `./` |
-scale | number |  | `1` |
+scale | number | Global scaling of all non-data entries | `1` |
 **luminosity** | number | Integrated luminosity (in pb) used to normalise MC to data. Used by the luminosity label. |  |
 luminosity-error | number | Uncertainty (in percent) on the integrated luminosity. Used for the yields table (uncertainty on MC), | `0` |
+luminosity-label | string | Luminosity label appearing above the plot. In the string, `%lumi%` gets replaced by the integrated luminosity in fb. |  |
 error-fill-color | color | | `42` |
 error-fill-style | fill style | | `3154` |
 fit-line-color | color | | `46` |
@@ -34,7 +35,7 @@ ratio-fit-error-fill-style | fill style |  | `1001` |
 ratio-fit-n-points | number |  | `1000` |
 blinded-range-fill-color | color |  |  |
 blinded-range-fill-style | fill style |  |  |
-y-axis-format | string |  |  |
+y-axis-format | formatted string | Arg. 1: plot's y-axis title; Arg. 2: plot's first bin's width | `%1% / %2$.2f` |
 mode | string | `tree` () or `hist` (retrieve TH1s from files) | `hist` |
 tree-name | string |  |  |
 labels | Label | Extra labels' configurations (see below). | |
@@ -49,11 +50,11 @@ yields-table-numerical-precision-ratio  | number | Number of decimals used for t
 ## Plots configuration ('plots')
 Field | Type | Action | Default
 -------| -----|--------|----------
-exclude | string |  |  |
-x-axis | string | x-axis label | 
-y-axis | string | y-axis label | `Events`
-y-axis-format | string | Overrides plotIt option.
-normalized | bool | Normalize contributions to 1. | `false`
+exclude | string | Regexp allowing to exlude histograms present in the files whose name matches the plot's name |  |
+x-axis | string | x-axis title | 
+y-axis | string | y-axis title | `Events`
+y-axis-format | formatted string | Overrides plotIt option.
+normalized | bool | Normalize data/each signal/total MC to 1. | `false`
 no-data | bool | Do not plot data. | `false`
 override | bool | If any plot has this field set to true, only plots which do will be produced. | `false`
 log-y | bool | Log-scale on y-axis. Special value: `Both`. | `false`
@@ -61,13 +62,13 @@ log-x | bool | Log-scale on x-axis. Special value: `Both`. | `false`
 save-extension | list of strings | Write plot to file in each of this formats (supported by `TCanvas::Print()`) | `pdf`
 show-ratio | bool | Show ratio plot under main plot. | false
 fit | bool | Do a fit | false
-fit-function | string | TFunction used for the fit. | `gaus`
-fit-legend | string | Fit results | `#scale[1.6]{#splitline{#mu = %2$.3f}{#sigma = %3$.3f}}` |
+fit-function | string | Function used for the fit. | `gaus`
+fit-legend | formatted string | Fit results. Arg. i: fitted parameter i. | `#scale[1.6]{#splitline{#mu = %2$.3f}{#sigma = %3$.3f}}` |
 fit-legend-position | Point | Position of the fit results | `[0.22, 0.87]` |
 fit-range | Point | Restrict fit to this range | |
 fit-ratio | bool | Fit the ratio plot | false | 
-ratio-fit-function | string | TFunction used for the ratio fit. | `pol1`
-ratio-fit-legend | string | Ratio fit results | |
+ratio-fit-function | string | Function used for the ratio fit. | `pol1`
+ratio-fit-legend | formatted string | Ratio fit results. Arg. i: fitted parameter i. | |
 ratio-fit-legend-position | Point | Position of the ratio fit results | `[0.20, 0.38]` |
 ratio-fit-range | Point | Restrict ratio fit to this range | |
 show-errors | bool | Show errors on data points. | `true`
@@ -76,13 +77,13 @@ y-axis-range | Point | Range of y-axis. | Computed from each TH1's range |
 blinded-range | Point | Blind a range of data in the plot | |
 y-axis-show-zero | bool | | |
 inherits-from | string | | | `TH1` |
-rebin | number | Rebin `x` number of times | `1` |
+rebin | number | Rebin: merge `x` bins into one | `1` |
 labels | Label | Extra labels' configurations (see below). | |
 extra-label | string | | |
-legend-position | Position | | Overrides plotIt option. |
-legend-columns | number | | Overrides plotIt option. |
-show-overflow | bool | | Overrides plotIt option. |
-errors-type | string | | Overrides plotIt option. |
+legend-position | Position | Overrides plotIt option. |
+legend-columns | number | Overrides plotIt option. |
+show-overflow | bool | Overrides plotIt option. |
+errors-type | string | Overrides plotIt option. |
 binning-x | number | | |
 binning-y | number | | |
 draw-string | string | | |
