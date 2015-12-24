@@ -10,7 +10,7 @@
 
 ## plotIt general ('configuration')
 Field | Type | Action | Default
--------| -----|--------|----------
+|:-------|:-----|:--------|:----------|
 width | number | Width (in pixels) of the plots | `800` |
 height| number | Height (in pixels) of the plots | `800` |
 experiment | string | Name of the experiment, appearing in bold above the plot | `CMS` |
