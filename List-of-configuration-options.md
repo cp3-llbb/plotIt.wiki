@@ -76,7 +76,7 @@ show-errors | bool | Show errors on data points. | `true`
 x-axis-range | Point | Range of x-axis. | TH1's range |
 y-axis-range | Point | Range of y-axis. | Computed from each TH1's range |
 blinded-range | Point | Blind a range of data in the plot | |
-y-axis-show-zero | bool | | |
+y-axis-show-zero | bool | Force y-axis range to go down to zero (might not be the case for flat distributions). | `false` |
 inherits-from | string | | | `TH1` |
 rebin | number | Rebin: merge `x` bins into one | `1` |
 labels | Label | Extra labels' configurations (see below). | |
