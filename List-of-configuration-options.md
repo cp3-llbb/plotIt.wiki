@@ -18,7 +18,7 @@ extra-label | string | Additional text above the plot |  |
 root | string | Path to the folder where the files are located | `./` |
 scale | number | Global scaling of all non-data entries | `1` |
 **luminosity** | number | Integrated luminosity (in pb) used to normalise MC to data. Used by the luminosity label. |  |
-luminosity-error | number | Uncertainty (in percent) on the integrated luminosity. Used for the yields table (uncertainty on MC), | `0` |
+luminosity-error | number | Fractional uncertainty on the integrated luminosity. Used for the yields table (uncertainty on MC and data/MC ratio) and the plot's MC & ratio syst. error bands. | `0` |
 luminosity-label | string | Luminosity label appearing above the plot. In the string, `%lumi%` gets replaced by the integrated luminosity in fb. |  |
 error-fill-color | color | | `42` |
 error-fill-style | fill style | | `3154` |
