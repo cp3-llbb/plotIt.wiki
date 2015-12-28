@@ -99,5 +99,35 @@ yields-table-order | number | Order of appearance of the category in the yields 
 ### Groups ('groups')
 ### Legend ('legend')
 ### Systematics configuration ('systematics')
+
 ### Additional labels ('labels')
+
+Each plot can be assigned a set of labels. A label is a custom string which can be positioned anywhere on the canvas. You can defined labels as follow:
+
+```yml
+labels:
+  - {<label1>}
+  - {<label2>}
+```
+Each label has the following fields:
+
+Field | Type | Action | Default
+|:-------|:-----|:--------|:----------|
+**text** | string | Text of the label. Support `TLatex` syntax (`#splitline{}{}` is especially useful for multi-line labels) |  |
+**position** | Point | Position of the label on the canvas |  |
+size | number | Font size of the label (in pixel) | 18 |
+
+Example:
+
+```yml
+plots:
+  'Plot':
+    x-axis: "X axis"
+    y-axis: "Y axis"
+    labels:
+      - {text: 'Label', position: [0.7, 0.7]}
+      - {text: 'Label 2', position: [0.3, 0.7]}
+```
+
+
 ### Database ('database')
