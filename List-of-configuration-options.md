@@ -34,8 +34,8 @@ ratio-fit-line-width | line width |  | `1` |
 ratio-fit-error-fill-color | color |  | `42` |
 ratio-fit-error-fill-style | fill style |  | `1001` |
 ratio-fit-n-points | number |  | `1000` |
-blinded-range-fill-color | color |  |  |
-blinded-range-fill-style | fill style |  |  |
+blinded-range-fill-color | color |  | `42` |
+blinded-range-fill-style | fill style | `1001` |  |
 y-axis-format | formatted string | Arg. 1: plot's y-axis title; Arg. 2: plot's first bin's width | `%1% / %2$.2f` |
 mode | string | `tree` () or `hist` (retrieve TH1s from files) | `hist` |
 tree-name | string |  |  |
