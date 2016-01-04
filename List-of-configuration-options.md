@@ -2,6 +2,7 @@
 - [Link to line styles](https://root.cern.ch/root/html/MACRO_TAttLine_5.gif)
 - [Link to line widths](https://root.cern.ch/root/html/MACRO_TAttLine_3.gif)
 - [Link to fill styles](https://root.cern.ch/root/html/MACRO_TAttFill_5.gif)
+- [Link to marker styles](https://root.cern.ch/root/html/MACRO_TAttMarker_3.gif)
 - Colors are either [basic ROOT colors](https://root.cern.ch/root/html/MACRO_TColor_1.gif) (ie 42) or [hexadecimal (alpha)RGB](http://www.lug.or.kr/files/cheat_sheet/rgb-hex-cheat-sheet-v1.png) (ie #FFFFCC)
 - Points are lists of two numbers: `[x,y]`
 - Positions are lists of four numbers: `[x1, y1, x2, y2]`
@@ -114,7 +115,7 @@ line-type | line style | | signal: `2`, else: `-1`
 line-width | line width |  | MC: `0`, else: `1`
 marker-color | color |  | MC & signal: `-1`, else: `1`
 marker-type | marker style |  | MC & signal: `-1`, else: `20`
-marker-size | marker size |  | MC & signal: `-1`, else: `1`
+marker-size | number |  | MC & signal: `-1`, else: `1`
 
 ## Additional fields
 ### Groups ('groups')
