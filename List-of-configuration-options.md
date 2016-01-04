@@ -95,6 +95,9 @@ yields-title | string | Name of the category in the table. Must be valid LaTeX t
 yields-table-order | number | Order of appearance of the category in the yields table (small=up). | `0` |
 
 ## Files configuration ('files')
+
+Each MC contribution is scaled by `plotIt.scale*plotIt.luminosity*scale*cross-section*branching-ratio/generated-events`.
+
 Field | Type | Action | Default
 -------| -----|--------|----------
 type | string | `data`, `mc` (all MC are stacked) or `signal` (not stacked) | `mc`
