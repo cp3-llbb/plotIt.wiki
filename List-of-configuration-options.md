@@ -94,6 +94,27 @@ yields-title | string | Name of the category in the table. Must be valid LaTeX t
 yields-table-order | number | Order of appearance of the category in the yields table (small=up). | `0` |
 
 ## Files configuration ('files')
+Field | Type | Action | Default
+-------| -----|--------|----------
+type | string | `data`, `mc` (all MC are stacked) or `signal` (not stacked) | `mc`
+scale | number | Scale this contribution | `1`
+cross-section | number | Cross-section of the process | `1`
+branching-ratio | number | Branching ratio of the process | `1`
+generated-events | number | Careful! Sum of generated event weights! Can be different from the number of generated events. | `1`
+order | number | Order in which the histograms are stacked (concerns MC only). Small=low. | 
+legend | string | Name of the file in the legend, unless `group` is defined . |
+group | Group | Refers to a legend group (see below) |
+yields-group | string | Used to group contributions in the LaTeX yields table (does't use a "group" node such as the legend groups). | In this order, defaults to `group`, `legend` or the file's name. 
+systematics | Systematics | Set of systematics nodes, as defined below.
+drawing-options | string | Possibility to override TH1::Draw() option. | `hist` for signals and MC, `P` for data.
+fill-color | color | For this and the following: `-1` means that the quantity is not set. | MC: `1`, else: `-1`
+fill-type | fill style | | MC: `1001` , signal: `0`, else: `-1`
+line-color | color |  | MC: `-1`, else: `1`
+line-type | line style | | signal: `2`, else: `-1`
+line-width | line width |  | MC: `0`, else: `1`
+marker-color | color |  | MC & signal: `-1`, else: `1`
+marker-type | marker style |  | MC & signal: `-1`, else: `20`
+marker-size | marker size |  | MC & signal: `-1`, else: `1`
 
 ## Additional fields
 ### Groups ('groups')
@@ -115,7 +136,7 @@ Field | Type | Action | Default
 |:-------|:-----|:--------|:----------|
 **text** | string | Text of the label. Support `TLatex` syntax (`#splitline{}{}` is especially useful for multi-line labels) |  |
 **position** | Point | Position of the label on the canvas |  |
-size | number | Font size of the label (in pixel) | 18 |
+size | number | Font size of the label (in pixel) | `18` |
 
 Example:
 
