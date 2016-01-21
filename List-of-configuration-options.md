@@ -160,3 +160,38 @@ plots:
 
 
 ### Lines
+
+You can draw lines over a plot using the `vertical-lines`, `horizontal-lines` and `lines` plot options. Each option accepts an `array` of `line`. A `line` is defined:
+
+ - By a number for `vertical-lines` and `horizontal-lines`. In this case, the number represents the `x` or `y` coordinate of the line (in plot axis units), and the line will span across all the plot.
+ - By an `array` of 2 `Point`s for `lines`, where the `Point`s represent respectively the start point and the end point of the line.
+
+Note: in `lines` definition, you can use the special value `.nan` for a point coordinate. This value will automatically be replaced by the maximum or minimum of the x or y axis, depending on which place it's used.
+
+In addition, styling can be applied to lines either globally in the `configuration` part, or individually for each line.
+
+ - In global configuration, you can set the `line-color`, `line-width` and `line-type` options. This will affect all lines.
+ - If you want to change the style individually, then you must convert the `line` definition into a `map`. The `value` key will hold the previous line definition (ie, either a number or an `array` of 2 `Point`s), and you can set the `line-color`, `line-width` and `line-type` as you would do in the global configuration.
+
+Example:
+```yaml
+plots:
+  'histo1':
+    # Draw two vertical lines at x = 3 and x = 7. The first line is stylized individually
+    vertical-lines:
+      - {
+          line-color: 10,
+          line-type: 4,
+          value: 3
+        },
+      - 7
+    # Draw one horizontal line at y = 80
+    horizontal-lines:
+      - 80
+    # Draw:
+    # 1 line from (3, 20) -> (8, 90)
+    # 1 vertical line at x = 5 (.nan is replaced automatically by the minimum and maximum of the y-axis)
+    lines:
+      - [[3, 20], [8, 90]]
+      - [[5, .nan], [5, .nan]]
+```
