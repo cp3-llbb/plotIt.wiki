@@ -4,8 +4,8 @@
 - [Link to fill styles](https://root.cern.ch/root/html/MACRO_TAttFill_5.gif)
 - [Link to marker styles](https://root.cern.ch/root/html/MACRO_TAttMarker_3.gif)
 - Colors are either [basic ROOT colors](https://root.cern.ch/root/html/MACRO_TColor_1.gif) (ie 42) or [hexadecimal (alpha)RGB](http://www.lug.or.kr/files/cheat_sheet/rgb-hex-cheat-sheet-v1.png) (ie #FFFFCC)
-- Points are lists of two numbers: `[x,y]`
-- Positions are lists of four numbers: `[x1, y1, x2, y2]`
+- `Point`s and `Range`s are lists of two numbers: `[x,y]`
+- `Position`s are lists of four numbers: `[x1, y1, x2, y2]`
 - Some strings are formatted using [boost::format](http://www.boost.org/doc/libs/1_60_0/libs/format/doc/format.html). Arguments passed to the formatting are described below.
 - Strings used for labels, axis titles, legends, ... can use [TLatex](https://root.cern.ch/doc/master/classTLatex.html)
 
