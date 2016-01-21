@@ -48,6 +48,9 @@ yields-table-align | string | Alignment of the LaTeX table. For now only `h` (pr
 yields-table-text-align | string | `l`/`r`/`c`: alignment of text in the LaTeX table's entries. | `c` |
 yields-table-numerical-precision-yields | number | Number of decimals used for the MC yields in the LaTeX table. | `1` |
 yields-table-numerical-precision-ratio  | number | Number of decimals used for the data/MC ratio in the LaTeX table. | `2` |
+line-color | color | Default color of lines | `1` |
+line-type | line style | Default style (type) of lines | `1` |
+line-width | number | Default width of lines | `1` |
 
 ## Plots configuration ('plots')
 Field | Type | Action | Default
