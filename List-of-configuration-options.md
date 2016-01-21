@@ -94,7 +94,9 @@ selection-string | string | | |
 for-yields | bool | Plot defines an entry as a category in the LaTeX yields table. | `false` |
 yields-title | string | Name of the category in the table. Must be valid LaTeX text string! | plot's name |
 yields-table-order | number | Order of appearance of the category in the yields table (small=up). | `0` |
-vertical-lines | [Line](#Lines) | Draw a vertical line on the plot | Empty |
+vertical-lines | [Line](#lines) | Draw vertical lines on the plot | Empty |
+horizontal-lines | [Line](#lines) | Draw horizontal lines on the plot | Empty |
+lines | [Line](#lines) | Draw arbitrary lines on the plot | Empty |
 
 ## Files configuration ('files')
 
