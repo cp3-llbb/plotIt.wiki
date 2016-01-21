@@ -67,17 +67,17 @@ fit | bool | Do a fit | false
 fit-function | string | Function used for the fit. | `gaus`
 fit-legend | formatted string | Fit results. Arg. i: fitted parameter i. | `#scale[1.6]{#splitline{#mu = %2$.3f}{#sigma = %3$.3f}}` |
 fit-legend-position | Point | Position of the fit results | `[0.22, 0.87]` |
-fit-range | Point | Restrict fit to this range | |
+fit-range | Range | Restrict fit to this range | |
 fit-ratio | bool | Fit the ratio plot | false | 
 ratio-fit-function | string | Function used for the ratio fit. | `pol1`
 ratio-fit-legend | formatted string | Ratio fit results. Arg. i: fitted parameter i. | |
 ratio-fit-legend-position | Point | Position of the ratio fit results | `[0.20, 0.38]` |
-ratio-fit-range | Point | Restrict ratio fit to this range | |
+ratio-fit-range | Range | Restrict ratio fit to this range | |
 show-errors | bool | Show errors on data points. | `true`
-x-axis-range | Point | Range of x-axis. | TH1's range |
-y-axis-range | Point | Range of y-axis. | Computed from each TH1's range |
+x-axis-range | Range | Range of x-axis. | TH1's range |
+y-axis-range | Range | Range of y-axis. | Computed from each TH1's range |
 ratio-y-axis-range | Range | Range of y-axis for ratio | `[0.5, 1.5]`
-blinded-range | Point | Blind a range of data in the plot | |
+blinded-range | Range | Blind a range of data in the plot | |
 y-axis-show-zero | bool | Force y-axis range to go down to zero (might not be the case for flat distributions). | `false` |
 inherits-from | string | | | `TH1` |
 rebin | number | Rebin: merge `x` bins into one | `1` |
