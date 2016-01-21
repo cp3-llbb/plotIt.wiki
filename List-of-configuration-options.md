@@ -76,6 +76,7 @@ ratio-fit-range | Point | Restrict ratio fit to this range | |
 show-errors | bool | Show errors on data points. | `true`
 x-axis-range | Point | Range of x-axis. | TH1's range |
 y-axis-range | Point | Range of y-axis. | Computed from each TH1's range |
+ratio-y-axis-range | Range | Range of y-axis for ratio | `[0.5, 1.5]`
 blinded-range | Point | Blind a range of data in the plot | |
 y-axis-show-zero | bool | Force y-axis range to go down to zero (might not be the case for flat distributions). | `false` |
 inherits-from | string | | | `TH1` |
