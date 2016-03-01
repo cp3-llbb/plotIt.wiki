@@ -51,6 +51,7 @@ yields-table-numerical-precision-ratio  | number | Number of decimals used for t
 line-color | color | Default color of lines | `1` |
 line-type | line style | Default style (type) of lines | `1` |
 line-width | number | Default width of lines | `1` |
+book-keeping-file | string | If set, store all the produced plots into this file in addition to create graphic files | none |
 
 ## Plots configuration ('plots')
 Field | Type | Action | Default
