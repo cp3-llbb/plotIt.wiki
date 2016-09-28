@@ -38,8 +38,8 @@ ratio-fit-n-points | number |  | `1000` |
 blinded-range-fill-color | color |  | `42` |
 blinded-range-fill-style | fill style |  | `1001` |
 y-axis-format | formatted string | Arg. 1: plot's y-axis title; Arg. 2: plot's first bin's width | `%1% / %2$.2f` |
-mode | string | `tree` () or `hist` (retrieve TH1s from files) | `hist` |
-tree-name | string |  |  |
+mode | string | `tree` (fill TH1s from a tree on-the-fly) or `hist` (retrieve TH1s from files) | `hist` |
+tree-name | string | Name of the TTree used to fill the histograms in `tree` mode |  |
 labels | Label | Extra labels' configurations (see below). | |
 show-overflow | bool | Show under- and overflow | false |
 errors-type | string | `normal` (ie. sqrt(N)), `poisson` (68% Poisson interval) or `poisson2` | `poisson` |
@@ -65,7 +65,7 @@ no-data | bool | Do not plot data. | `false`
 override | bool | If any plot has this field set to true, only plots which do will be produced. | `false`
 log-y | bool | Log-scale on y-axis. Special value: `Both`. | `false`
 log-x | bool | Log-scale on x-axis. Special value: `Both`. | `false`
-save-extension | list of strings | Write plot to file in each of this formats (supported by `TCanvas::Print()`) | `[pdf]`
+save-extensions | list of strings | Write plot to file in each of this formats (supported by `TCanvas::Print()`) | `[pdf]`
 show-ratio | bool | Show ratio plot under main plot. | false
 fit | bool | Do a fit | false
 fit-function | string | Function used for the fit. | `gaus`
@@ -93,8 +93,8 @@ show-overflow | bool | Overrides plotIt option. |
 errors-type | string | Overrides plotIt option. |
 binning-x | number | | |
 binning-y | number | | |
-draw-string | string | | |
-selection-string | string | | |
+draw-string | string | In `tree` mode, formula used to fill the histogram | |
+selection-string | string | In `tree` mode, formula used to select events when filling histogram | |
 for-yields | bool | Plot defines an entry as a category in the LaTeX yields table. | `false` |
 yields-title | string | Name of the category in the table. Must be valid LaTeX text string! | plot's name |
 yields-table-order | number | Order of appearance of the category in the yields table (small=up). | `0` |
