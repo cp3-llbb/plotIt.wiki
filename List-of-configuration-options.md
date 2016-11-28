@@ -101,7 +101,7 @@ yields-table-order | number | Order of appearance of the category in the yields 
 vertical-lines | [Line](#lines) | Draw vertical lines on the plot | Empty |
 horizontal-lines | [Line](#lines) | Draw horizontal lines on the plot | Empty |
 lines | [Line](#lines) | Draw arbitrary lines on the plot | Empty |
-rename | List of [renaming operations](#renaming) | Apply a set of renaming operations to the output filename | |
+rename | List of [renaming operations](#renaming-operations) | Apply a set of renaming operations to the output filename | |
 
 ## Files configuration ('files')
 
@@ -129,7 +129,7 @@ marker-color | color |  | MC & signal: `-1`, else: `1`
 marker-type | marker style |  | MC & signal: `-1`, else: `20`
 marker-size | number |  | MC & signal: `-1`, else: `1`
 stack-index | number | Only MC files with the same `stack-index` are stacked together. Useful to have multiple stacks in the same plot | `0`
-rename | List of [renaming operations](#renaming) | Apply a set of renaming operations to all the histograms loaded from this file. It can be used for example to plot two different histograms from the same input file | |
+rename | List of [renaming operations](#renaming-operations) | Apply a set of renaming operations to all the histograms loaded from this file. It can be used for example to plot two different histograms from the same input file | |
 
 ## Additional fields
 ### Groups ('groups')
@@ -204,3 +204,16 @@ plots:
 ```
 
 ### Renaming operation
+
+A renaming operation is defined in YAML as a dictionary with the keys `from` and `to`. `from` is a regular expression following the [extended POSIX syntax](https://en.wikibooks.org/wiki/Regular_Expressions/POSIX-Extended_Regular_Expressions). Any string matching this regular expression will be replaced by `to`. Matching groups are supported and can be accessed using the `\N` syntax, where `N` is the index of the matching group.
+
+The `rename` option expect a **list** of operation. Renaming operations are applied in sequence, starting from the first occurrence.
+
+Example:
+```yaml
+files:
+    'file.root':
+        rename:
+            - from: '([[:alpha:]+)_cut$'
+              to: '\1_nocut'
+````
