@@ -101,6 +101,7 @@ yields-table-order | number | Order of appearance of the category in the yields 
 vertical-lines | [Line](#lines) | Draw vertical lines on the plot | Empty |
 horizontal-lines | [Line](#lines) | Draw horizontal lines on the plot | Empty |
 lines | [Line](#lines) | Draw arbitrary lines on the plot | Empty |
+rename | List of [renaming operations](#renaming) | Apply a set of renaming operations to the output filename | |
 
 ## Files configuration ('files')
 
@@ -108,7 +109,7 @@ Each MC contribution is scaled by `plotIt.scale*plotIt.luminosity*scale*cross-se
 
 Field | Type | Action | Default
 -------| -----|--------|----------
-type | string | `data`, `mc` (all MC are stacked) or `signal` (not stacked) | `mc`
+type | string | `data`, `mc` (all MC are stacked based on their `stack-index`) or `signal` (not stacked) | `mc`
 scale | number | Scale this contribution | `1`
 cross-section | number | Cross-section of the process | `1`
 branching-ratio | number | Branching ratio of the process | `1`
@@ -127,6 +128,8 @@ line-width | line width |  | MC: `0`, else: `1`
 marker-color | color |  | MC & signal: `-1`, else: `1`
 marker-type | marker style |  | MC & signal: `-1`, else: `20`
 marker-size | number |  | MC & signal: `-1`, else: `1`
+stack-index | number | Only MC files with the same `stack-index` are stacked together. Useful to have multiple stacks in the same plot | `0`
+rename | List of [renaming operations](#renaming) | Apply a set of renaming operations to all the histograms loaded from this file. It can be used for example to plot two different histograms from the same input file | |
 
 ## Additional fields
 ### Groups ('groups')
@@ -199,3 +202,5 @@ plots:
       - [[3, 20], [8, 90]]
       - [[5, .nan], [5, .nan]]
 ```
+
+### Renaming operation
