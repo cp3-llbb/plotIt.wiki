@@ -104,6 +104,7 @@ vertical-lines | [Line](#lines) | Draw vertical lines on the plot | Empty |
 horizontal-lines | [Line](#lines) | Draw horizontal lines on the plot | Empty |
 lines | [Line](#lines) | Draw arbitrary lines on the plot | Empty |
 rename | List of [renaming operations](#renaming-operations) | Apply a set of renaming operations to the output filename | |
+sort-by-yields | bool | If `true`, histograms inside a given stack are sorted by yields, the smallest one at the bottom of the stack. This is the default behavior. Set to `false` to disable. | `true` |
 
 ## Files configuration ('files')
 
