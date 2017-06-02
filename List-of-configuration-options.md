@@ -189,15 +189,18 @@ In addition, styling can be applied to lines either globally in the `configurati
  - In global configuration, you can set the `line-color`, `line-width` and `line-type` options. This will affect all lines.
  - If you want to change the style individually, then you must convert the `line` definition into a `map`. The `value` key will hold the previous line definition (ie, either a number or an `array` of 2 `Point`s), and you can set the `line-color`, `line-width` and `line-type` as you would do in the global configuration.
 
+If you want a specific line to be drawn on the ratio instead of the main plot, you can set the `pad` option to `bottom` (it defaults to `top`).
+
 Example:
 ```yaml
 plots:
   'histo1':
-    # Draw two vertical lines at x = 3 and x = 7. The first line is stylized individually
+    # Draw two vertical lines at x = 3 and x = 7. The first line is stylized individually and drawn on the ratio
     vertical-lines:
       - {
           line-color: 10,
           line-type: 4,
+          pad: bottom,
           value: 3
         },
       - 7
