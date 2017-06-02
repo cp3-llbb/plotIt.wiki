@@ -54,6 +54,8 @@ line-width | number | Default width of lines | `1` |
 book-keeping-file | string | If set, store all the produced plots into this file in addition to create graphic files | none |
 x-axis-label-size | number | The size of the labels on the x-axis, in pixel | `18` |
 y-axis-label-size | number | The size of the labels on the y-axis, in pixel | `18` |
+x-axis-top-ticks | boolean | Show ticks at the top of the frame | `True` |
+y-axis-right-ticks | boolean | Show ticks at the right of the frame | `True` |
 
 ## Plots configuration ('plots')
 Field | Type | Action | Default
