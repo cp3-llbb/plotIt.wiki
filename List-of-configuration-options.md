@@ -54,8 +54,8 @@ line-width | number | Default width of lines | `1` |
 book-keeping-file | string | If set, store all the produced plots into this file in addition to create graphic files | none |
 x-axis-label-size | number | The size of the labels on the x-axis, in pixel | `18` |
 y-axis-label-size | number | The size of the labels on the y-axis, in pixel | `18` |
-x-axis-top-ticks | boolean | Show ticks at the top of the frame | `True` |
-y-axis-right-ticks | boolean | Show ticks at the right of the frame | `True` |
+x-axis-top-ticks | bool | Show ticks at the top of the frame | `True` |
+y-axis-right-ticks | bool | Show ticks at the right of the frame | `True` |
 
 ## Plots configuration ('plots')
 Field | Type | Action | Default
@@ -111,6 +111,8 @@ rename | List of [renaming operations](#renaming-operations) | Apply a set of re
 sort-by-yields | bool | If `true`, histograms inside a given stack are sorted by yields, the smallest one at the bottom of the stack. This is the default behavior. Set to `false` to disable. | `true` |
 x-axis-label-size | number | The size of the labels on the x-axis, in pixel | Value of `x-axis-label-size` of the main configuration |
 y-axis-label-size | number | The size of the labels on the y-axis, in pixel | Value of `y-axis-label-size` of the main configuration |
+x-axis-hide-ticks | bool | Hide ticks on the `x` axis | `False` |
+y-axis-hide-ticks | bool | Hide ticks on the `y` axis | `False` |
 
 ## Files configuration ('files')
 
