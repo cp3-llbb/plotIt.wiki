@@ -38,6 +38,7 @@ ratio-fit-n-points | number |  | `1000` |
 blinded-range-fill-color | color |  | `42` |
 blinded-range-fill-style | fill style |  | `1001` |
 y-axis-format | formatted string | Arg. 1: plot's y-axis title; Arg. 2: plot's first bin's width | `%1% / %2$.2f` |
+ratio-y-axis | string | Y axis title of the ratio plot | `Data / MC` |
 mode | string | `tree` (fill TH1s from a tree on-the-fly) or `hist` (retrieve TH1s from files) | `hist` |
 tree-name | string | Name of the TTree used to fill the histograms in `tree` mode |  |
 labels | Label | Extra labels' configurations (see below). | |
@@ -113,6 +114,7 @@ x-axis-label-size | number | The size of the labels on the x-axis, in pixel | Va
 y-axis-label-size | number | The size of the labels on the y-axis, in pixel | Value of `y-axis-label-size` of the main configuration |
 x-axis-hide-ticks | bool | Hide ticks on the `x` axis | `False` |
 y-axis-hide-ticks | bool | Hide ticks on the `y` axis | `False` |
+ratio-y-axis | string | Y axis title of the ratio plot | Value of `ratio-y-axis` of the main configuration |
 
 ## Files configuration ('files')
 
