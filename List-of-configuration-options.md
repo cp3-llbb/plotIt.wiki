@@ -57,6 +57,7 @@ x-axis-label-size | number | The size of the labels on the x-axis, in pixel | `1
 y-axis-label-size | number | The size of the labels on the y-axis, in pixel | `18` |
 x-axis-top-ticks | bool | Show ticks at the top of the frame | `True` |
 y-axis-right-ticks | bool | Show ticks at the right of the frame | `True` |
+transparent-background | bool | Transparent background for canvas and legend | `False` |
 
 ## Plots configuration ('plots')
 Field | Type | Action | Default
