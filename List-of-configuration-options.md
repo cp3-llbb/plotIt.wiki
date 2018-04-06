@@ -89,7 +89,7 @@ log-x-axis-range | Range | Range of x-axis to be applied only if the x axis is i
 y-axis-range | Range | Range of y-axis. | Computed from each TH1's range |
 log-y-axis-range | Range | Range of y-axis to be applied only if the y axis is in log scale. | Same as y-axis-range |
 ratio-y-axis-range | Range | Range of y-axis for ratio | `[0.5, 1.5]`
-blinded-range | Range | Blind a range of data in the plot | |
+blinded-range | Range | Blind a range of data in the plot. Note that the bins that include the values used to specify the range will be blinded, and that the left edge is included in a bin (so you may have to write 4.9999 to blind up to 5, itself excluded). | |
 y-axis-show-zero | bool | Force y-axis range to go down to zero (might not be the case for flat distributions). | `false` |
 inherits-from | string | | | `TH1` |
 rebin | number | Rebin: merge `x` bins into one | `1` |
