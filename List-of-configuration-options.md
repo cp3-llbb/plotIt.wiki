@@ -150,6 +150,16 @@ rename | List of [renaming operations](#renaming-operations) | Apply a set of re
 ### Legend ('legend')
 ### Systematics configuration ('systematics')
 
+Different types of systematic uncertainties are supported: shape and rate.
+
+Each shape uncertainty requires an up and down variated histogram. They are retrieved using its name, specified in the yml file as:
+
+```yml
+- systematics:
+  - <systematic>
+```
+Based on this, plotIt will either look for two histograms called `<nominal>__<systematic>[up|down]`, where `<nominal>` is the nominal histogram, in the file containing all the nominal histograms, or look for histograms called `<nominal>` in two files called `<nominal>__<systematic>[up|down].root`.
+
 ### Additional labels ('labels')
 
 Each plot can be assigned a set of labels. A label is a custom string which can be positioned anywhere on the canvas. You can defined labels as follow:
