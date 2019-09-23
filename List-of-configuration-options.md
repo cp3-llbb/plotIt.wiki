@@ -150,15 +150,46 @@ rename | List of [renaming operations](#renaming-operations) | Apply a set of re
 ### Legend ('legend')
 ### Systematics configuration ('systematics')
 
-Different types of systematic uncertainties are supported: shape and rate.
+Different types of systematic uncertainties are supported: shape, log-normal and constant.
 
 Each shape uncertainty requires an up and down variated histogram. They are retrieved using its name, specified in the yml file as:
 
 ```yml
-- systematics:
+systematics:
   - <systematic>
 ```
+Or, equivalently:
+```yml
+systematics:
+  - <systematic>:
+     type: shape
+```
 Based on this, plotIt will either look for two histograms called `<nominal>__<systematic>[up|down]`, where `<nominal>` is the nominal histogram, in the file containing all the nominal histograms, or look for histograms called `<nominal>` in two files called `<nominal>__<systematic>[up|down].root`.
+
+A constant systematic is just a rate uncertainty, which can specified either as:
+```yml
+systematics:
+  - <systematic>: <value>
+```
+or as:
+```yml
+systematics:
+  - <systematic>:
+     type: const
+     value: <value>
+```
+where <value> is the uncertainty in percent.
+
+Any kind of systematics can be restricted to a subset of files by means of a regular expression:
+```yml
+systematics:
+  - <systematic>:
+     type: shape
+     on: 'ttbar'
+```
+will only apply the `<systematic>` on files containing `ttbar`.
+
+When plotting, all uncertainties will be added in quadrature, assuming zero correlations between all of them.
 
 ### Additional labels ('labels')
 
