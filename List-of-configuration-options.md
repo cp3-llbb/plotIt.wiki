@@ -164,7 +164,7 @@ systematics:
   - <systematic>:
      type: shape
 ```
-Based on this, plotIt will either look for two histograms called `<nominal>__<systematic>[up|down]`, where `<nominal>` is the nominal histogram, in the file containing all the nominal histograms, or look for histograms called `<nominal>` in two files called `<nominal>__<systematic>[up|down].root`.
+Based on this, plotIt will either look for two histograms called `<nominal>__<systematic>[up|down]`, where `<nominal>` is the nominal histogram, in the file containing all the nominal histograms, or look for histograms called `<nominal>` in two files called `<nominalFile>__<systematic>[up|down].root` (where `<nominalFile>` is the file containing the nominal histograms for that process).
 
 A constant systematic is just a rate uncertainty, which can specified either as:
 ```yml
