@@ -178,7 +178,7 @@ systematics:
      type: const
      value: <value>
 ```
-where <value> is the value with which the nominal histogram should be scaled up and down (e.g. for +/- 2.5% uncertainty, put `1.025`).
+where <value> is the value with which the nominal histogram should be scaled up and down (by `<value>` and `2-<value>`): e.g. with `1.025`, the histograms are scaled by `1.025` and `0.975`, i.e. by +/- 2.5%.
 
 Any kind of systematics can be restricted to a subset of files by means of a regular expression:
 ```yml
